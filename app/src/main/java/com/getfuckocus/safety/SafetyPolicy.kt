@@ -10,5 +10,7 @@ package com.getfuckocus.safety
 object SafetyPolicy {
     const val MAX_LOCK_DURATION_MS = 3L * 60 * 60 * 1000
     const val EMERGENCY_DELAY_MS = 15L * 60 * 1000
+    /** 휴가 모드는 켜고 이만큼 지나야 효과가 난다. 잠긴 뒤 휴가로 비상 해제보다 빨리 빠져나가지 못하게 같은 값으로 둔다 */
+    const val VACATION_DELAY_MS = EMERGENCY_DELAY_MS
     const val PHOTO_RETENTION_DAYS = 7L
 }

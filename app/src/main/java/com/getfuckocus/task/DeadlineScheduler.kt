@@ -19,7 +19,12 @@ import java.time.ZonedDateTime
 class DeadlineScheduler(private val context: Context) {
     private val alarms = context.getSystemService(AlarmManager::class.java)
 
-    fun schedule(tasks: List<TaskEntity>, now: ZonedDateTime = ZonedDateTime.now()) {
+    /** [vacationStartAt]: 대기 중인 휴가가 효과를 내기 시작하는 시각. 그때 깨어나 걸려 있던 잠금을 푼다 */
+    fun schedule(tasks: List<TaskEntity>, vacationStartAt: Long? = null, now: ZonedDateTime = ZonedDateTime.now()) {
+        set(
+            pendingIntent(REQUEST_VACATION, DeadlineReceiver.ACTION_DEADLINE, null),
+            vacationStartAt?.plus(AFTER_DEADLINE_MS),
+        )
         set(
             pendingIntent(REQUEST_DEADLINE, DeadlineReceiver.ACTION_DEADLINE, null),
             TaskSchedule.nextDeadline(tasks, now)?.toInstant()?.toEpochMilli()?.plus(AFTER_DEADLINE_MS),
@@ -49,6 +54,7 @@ class DeadlineScheduler(private val context: Context) {
     private companion object {
         const val REQUEST_DEADLINE = 0
         const val REQUEST_REMINDER = 1
+        const val REQUEST_VACATION = 2
 
         /** 마감 시각과 겹치지 않게 조금 뒤에 깨운다 */
         const val AFTER_DEADLINE_MS = 5_000L

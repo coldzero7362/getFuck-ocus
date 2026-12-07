@@ -81,7 +81,7 @@ private object DeadlineWork {
                 )
             }
         }
-        container.deadlineScheduler.schedule(container.taskDao.enabledTasks())
+        container.deadlineScheduler.schedule(container.taskDao.enabledTasks(), container.vacation.activationAtMillis())
     }
 
     /** 알람이 걸린 시각부터 지금까지 울려야 할 알림을 모두 띄운다 (같은 시각에 여러 개일 수 있다). */
@@ -91,10 +91,13 @@ private object DeadlineWork {
         val zone = ZoneId.systemDefault()
         val from = Instant.ofEpochMilli(scheduledAt - DUE_SLACK_MS).atZone(zone)
         val now = ZonedDateTime.now(zone)
+        val vacation = context.container.vacation.enforcedPlan()
         for (reminder in Reminders.between(tasks, from, now)) {
             if (dao.passedOn(reminder.taskId, reminder.dayKey)) continue
             val task = tasks.firstOrNull { it.id == reminder.taskId } ?: continue
             val date = LocalDate.parse(reminder.dayKey)
+            // 휴가 동안에는 알림도 쉰다
+            if (vacation.excuses(task, date, zone)) continue
             NotificationHelper.showReminder(context, task, reminder.kind, TaskSchedule.deadline(task, date, zone))
         }
     }

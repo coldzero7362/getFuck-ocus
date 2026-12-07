@@ -3,6 +3,7 @@ package com.getfuckocus.ui
 import com.getfuckocus.data.PassedOccurrence
 import com.getfuckocus.data.TaskEntity
 import com.getfuckocus.task.TaskSchedule
+import com.getfuckocus.task.VacationPlan
 import java.time.Duration
 import java.time.LocalDate
 import java.time.ZonedDateTime
@@ -17,14 +18,23 @@ sealed interface TaskStatus {
     data class InProgress(val deadline: ZonedDateTime, val progress: Float) : TaskStatus
     data object Done : TaskStatus
     data object Missed : TaskStatus
+    /** 오늘 회차를 휴가로 쉰다. 알림·잠금이 없고 연속 달성도 끊기지 않는다. */
+    data object OnVacation : TaskStatus
 }
 
-fun taskStatus(task: TaskEntity, now: ZonedDateTime, passed: Set<PassedOccurrence>): TaskStatus {
+fun taskStatus(
+    task: TaskEntity,
+    now: ZonedDateTime,
+    passed: Set<PassedOccurrence>,
+    vacation: VacationPlan = VacationPlan.NONE,
+): TaskStatus {
     if (!task.enabled) return TaskStatus.Disabled
     fun passedOn(date: LocalDate) = PassedOccurrence(task.id, TaskSchedule.dayKey(date)) in passed
+    fun excused(date: LocalDate) = vacation.excuses(task, date, now.zone)
 
     TaskSchedule.occurrenceContaining(task, now)?.let { date ->
         if (passedOn(date)) return TaskStatus.Done
+        if (excused(date)) return TaskStatus.OnVacation
         val start = TaskSchedule.windowStart(task, date, now.zone)
         val deadline = TaskSchedule.deadline(task, date, now.zone)
         val total = Duration.between(start, deadline).toMillis().toFloat()
@@ -37,7 +47,9 @@ fun taskStatus(task: TaskEntity, now: ZonedDateTime, passed: Set<PassedOccurrenc
         return TaskStatus.RestDay(TaskSchedule.nextOccurrenceStart(task, now))
     }
     val todayStart = TaskSchedule.windowStart(task, today, now.zone)
-    if (now.isBefore(todayStart)) return TaskStatus.Upcoming(todayStart)
+    if (now.isBefore(todayStart)) {
+        return if (excused(today)) TaskStatus.OnVacation else TaskStatus.Upcoming(todayStart)
+    }
 
     // 오늘 회차는 끝났다
     if (passedOn(today)) return TaskStatus.Done
@@ -46,5 +58,6 @@ fun taskStatus(task: TaskEntity, now: ZonedDateTime, passed: Set<PassedOccurrenc
         // 오늘 마감이 지난 뒤에 만든 과제는 다음 회차부터
         TaskSchedule.nextOccurrenceStart(task, now)?.let { return TaskStatus.Upcoming(it) }
     }
+    if (excused(today)) return TaskStatus.OnVacation
     return TaskStatus.Missed
 }

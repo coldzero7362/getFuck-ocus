@@ -7,6 +7,7 @@ import com.getfuckocus.ui.theme.SkinState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 class GetFocusApp : Application() {
@@ -22,8 +23,12 @@ class GetFocusApp : Application() {
         SkinState.load(this)
         NotificationHelper.createChannel(this)
         appScope.launch { container.photoRetention.purgeExpired() }
-        // 과제가 추가·수정·삭제되거나 "바로 시작"할 때마다 다음 마감 알람을 다시 건다
-        appScope.launch { container.taskDao.observeAll().collect { container.deadlineScheduler.schedule(it) } }
+        // 과제가 추가·수정·삭제되거나 "바로 시작"하거나 휴가를 켜고 끌 때마다 다음 마감 알람을 다시 건다
+        appScope.launch {
+            container.taskDao.observeAll()
+                .combine(container.vacation.periods) { tasks, _ -> tasks }
+                .collect { container.deadlineScheduler.schedule(it, container.vacation.activationAtMillis()) }
+        }
     }
 }
 

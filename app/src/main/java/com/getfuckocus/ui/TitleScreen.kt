@@ -67,7 +67,7 @@ private suspend fun remainingToday(context: android.content.Context): Int? {
     val keys = TaskSchedule.candidateDates(now).map(TaskSchedule::dayKey)
     val passed = dao.observePassed(keys).first().toSet()
     return tasks.count {
-        when (val s = taskStatus(it, now, passed)) {
+        when (val s = taskStatus(it, now, passed, context.container.vacation.enforcedPlan())) {
             is TaskStatus.InProgress -> true
             is TaskStatus.Upcoming -> s.startsAt.toLocalDate() == now.toLocalDate()
             else -> false

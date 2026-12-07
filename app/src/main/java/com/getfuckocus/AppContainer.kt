@@ -11,6 +11,7 @@ import com.getfuckocus.safety.Whitelist
 import com.getfuckocus.task.AchievementRecorder
 import com.getfuckocus.task.DeadlineEvaluator
 import com.getfuckocus.task.DeadlineScheduler
+import com.getfuckocus.task.VacationStore
 import com.getfuckocus.verify.EvidenceCollector
 import com.getfuckocus.verify.PhotoVerifier
 import com.getfuckocus.verify.VerificationFlow
@@ -26,12 +27,13 @@ class AppContainer(context: Context) {
     val achievementDao = database.achievementDao()
     val lockController = LockController(appContext, deviceClock)
     val whitelist = Whitelist(appContext)
-    val deadlineEvaluator = DeadlineEvaluator(taskDao, lockController, deviceClock)
+    val vacation = VacationStore(appContext, deviceClock)
+    val deadlineEvaluator = DeadlineEvaluator(taskDao, lockController, deviceClock, vacation)
     val deadlineScheduler = DeadlineScheduler(appContext)
     val evidenceCollector = EvidenceCollector(appContext, deviceClock)
     val verificationFlow = VerificationFlow(
         taskDao, nfcTagDao, evidenceCollector, PhotoVerifier(), lockController, deviceClock,
-        AchievementRecorder(taskDao, achievementDao, deviceClock),
+        AchievementRecorder(taskDao, achievementDao, deviceClock, vacation),
         ScreenshotReader(appContext),
     )
     val photoRetention = PhotoRetention(appContext, taskDao)

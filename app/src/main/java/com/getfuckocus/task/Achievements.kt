@@ -43,10 +43,12 @@ class AchievementRecorder(
     private val tasks: TaskDao,
     private val achievements: AchievementDao,
     private val clock: DeviceClock,
+    private val vacation: VacationStore? = null,
 ) {
     suspend fun onPassed(task: TaskEntity) {
         val now = clock.trustedNow()
-        val streak = History.streak(task, now, PassIndex(tasks.passRecordsOf(task.id)))
+        val plan = vacation?.plan() ?: VacationPlan.NONE
+        val streak = History.streak(task, now, PassIndex(tasks.passRecordsOf(task.id), plan))
         val reached = AchievementTier.newlyReached(streak, achievements.milestonesOf(task.id))
         val at = now.toInstant().toEpochMilli()
         reached.forEach { achievements.insert(AchievementEntity(task.id, it.milestone, achievedAt = at)) }

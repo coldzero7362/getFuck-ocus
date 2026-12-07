@@ -79,6 +79,20 @@ import com.getfuckocus.ui.theme.PixelIcons
 import com.getfuckocus.ui.theme.bevel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SelectableDates
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import com.getfuckocus.ui.components.FocusButton
+import com.getfuckocus.ui.components.FocusButtonStyle
+import com.getfuckocus.ui.components.FocusChip
+import com.getfuckocus.ui.components.FocusDialog
+import java.time.LocalDate
+import com.getfuckocus.task.TaskSchedule
 
 /**
  * 설정. 잠금 관리 · 앱 관리 · 권한 · 기타 네 묶음으로 나누고,
@@ -154,6 +168,8 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAllowedApps: () -> Unit) {
                     )
                 }
             }
+
+            item { VacationCard() }
 
             item { FocusSectionLabel("앱 관리") }
             item {
@@ -375,6 +391,126 @@ private fun OnOffBadge(on: Boolean, onText: String = "켜짐", offText: String =
     if (on) FocusStatusBadge(onText, Tone.Success, icon = Icons.Default.CheckCircle)
     else FocusStatusBadge(offText, Tone.Danger, icon = Icons.Default.Close)
 }
+
+/**
+ * 휴가 모드. 끝나는 날을 고르면 15분 뒤부터 그날 끝까지 모든 과제가 쉰다.
+ * 휴가 중에는 끝나는 날을 바꾸거나 바로 끝낼 수 있다.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun VacationCard() {
+    val container = LocalContext.current.container
+    val periods by container.vacation.periods.collectAsState()
+    val today = LocalDate.now()
+    // periods가 바뀌면 다시 그린다
+    val status = remember(periods, today) { container.vacation.status(today) }
+    var asking by remember { mutableStateOf<LocalDate?>(null) }
+    var picking by remember { mutableStateOf(false) }
+    val presets = listOf("오늘만" to today, "3일" to today.plusDays(2), "1주일" to today.plusDays(6))
+
+    FocusCard(Modifier.fillMaxWidth()) {
+        SettingHeader(
+            icon = Icons.Default.Home,
+            title = "휴가 모드",
+            description = "정한 날까지 모든 과제를 쉬어요. 알림·잠금이 멈추고 연속 기록은 끊기지 않아요",
+            badge = {
+                when {
+                    status == null -> OnOffBadge(false)
+                    status.active -> FocusStatusBadge("${vacationDateLabel(status.period.untilDay, today)}까지", Tone.Success, icon = Icons.Default.Home)
+                    else -> {
+                        val at = java.time.Instant.ofEpochMilli(status.period.startsAtMillis).atZone(java.time.ZoneId.systemDefault())
+                        FocusStatusBadge("${TaskSchedule.formatMinute(at.hour * 60 + at.minute)}부터", Tone.Info, icon = PixelIcons.Hourglass)
+                    }
+                }
+            },
+        ) {}
+        Text(
+            if (status == null) "언제까지 쉴까요?" else "끝나는 날 바꾸기",
+            style = MaterialTheme.typography.labelLarge,
+            color = Chrome.chromeIndigo,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            presets.forEach { (label, day) ->
+                FocusChip(
+                    label,
+                    selected = status?.period?.untilDay == day,
+                    onClick = { if (status == null) asking = day else container.vacation.start(day) },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            FocusChip(
+                "날짜",
+                selected = status != null && presets.none { it.second == status.period.untilDay },
+                onClick = { picking = true },
+                leadingIcon = Icons.Default.DateRange,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        if (status != null) {
+            FocusButton(
+                if (status.active) "휴가 끝내기" else "휴가 취소",
+                onClick = { container.vacation.end() },
+                modifier = Modifier.fillMaxWidth(),
+                style = FocusButtonStyle.Outline,
+                height = 48.dp,
+            )
+        }
+        Text(
+            "TIP. 켜고 15분 뒤부터 쉬어요. 그때 걸려 있던 잠금도 풀려요. 이미 놓친 회차는 기록에 그대로 남아요",
+            style = MaterialTheme.typography.bodySmall,
+            color = Chrome.chromeIndigo,
+        )
+    }
+
+    asking?.let { day ->
+        FocusDialog(
+            title = "${vacationDateLabel(day, today)}까지 쉴까요?",
+            onDismiss = { asking = null },
+            confirmText = "휴가 시작",
+            onConfirm = {
+                container.vacation.start(day)
+                asking = null
+            },
+        ) {
+            Text(
+                "15분 뒤부터 ${vacationDateLabel(day, today)} 끝까지 모든 과제의 알림·잠금·억제 화면이 멈춰요. " +
+                    "연속 기록은 끊기지 않고, 언제든 일찍 끝낼 수 있어요.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+
+    if (picking) {
+        val zone = java.time.ZoneOffset.UTC
+        val state = rememberDatePickerState(
+            initialSelectedDateMillis = (status?.period?.untilDay ?: today.plusDays(2)).atStartOfDay(zone).toInstant().toEpochMilli(),
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    val d = java.time.Instant.ofEpochMilli(utcTimeMillis).atZone(zone).toLocalDate()
+                    return !d.isBefore(today) && !d.isAfter(today.plusDays(MAX_VACATION_DAYS))
+                }
+            },
+        )
+        DatePickerDialog(
+            onDismissRequest = { picking = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    picking = false
+                    state.selectedDateMillis?.let {
+                        val day = java.time.Instant.ofEpochMilli(it).atZone(zone).toLocalDate()
+                        if (status == null) asking = day else container.vacation.start(day)
+                    }
+                }) { Text("고르기") }
+            },
+            dismissButton = { TextButton(onClick = { picking = false }) { Text("취소") } },
+        ) {
+            DatePicker(state = state, title = null, headline = null, showModeToggle = false)
+        }
+    }
+}
+
+/** 휴가는 길어야 두 달. 그보다 오래 쉴 거면 과제를 끄는 편이 맞다 */
+private const val MAX_VACATION_DAYS = 60L
 
 /** 화면 스킨 고르기. 고르는 즉시 앱 전체(잠금 화면 포함) 색과 부품 모양이 바뀐다 */
 @Composable
