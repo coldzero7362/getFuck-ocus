@@ -102,11 +102,14 @@ import java.time.ZonedDateTime
 /** 달력으로 날짜별 결과를 보고, 날짜를 누르면 그날 인증 기록을 본다. 과제별 연속 달성도 보여준다. */
 @Composable
 fun HistoryScreen() {
-    val dao = LocalContext.current.container.taskDao
+    val container = LocalContext.current.container
+    val dao = container.taskDao
     val now = rememberNow(60_000)
     val tasks by remember { dao.observeAll() }.collectAsState(initial = emptyList())
     val records by remember { dao.observePassRecords() }.collectAsState(initial = emptyList())
-    val passes = remember(records) { PassIndex(records) }
+    // 휴가로 쉰 날은 놓친 날로 칠하지 않고 연속 기록도 끊지 않는다
+    val vacationPeriods by container.vacation.periods.collectAsState()
+    val passes = remember(records, vacationPeriods) { PassIndex(records, container.vacation.plan()) }
     var month by rememberSaveable { mutableStateOf(YearMonth.from(now)) }
     var selected by rememberSaveable { mutableStateOf(now.toLocalDate()) }
     val attempts by remember(selected) { dao.observeAttemptsOn(TaskSchedule.dayKey(selected)) }

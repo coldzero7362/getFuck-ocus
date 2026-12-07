@@ -119,6 +119,8 @@ import com.getfuckocus.ui.theme.TaskIcon
 import com.getfuckocus.ui.components.TaskIconMark
 import com.getfuckocus.ui.components.TaskAchievementStrip
 import com.getfuckocus.ui.theme.bevel
+import com.getfuckocus.task.VacationPeriod
+import java.time.LocalDate
 import com.getfuckocus.ui.theme.ChromeShapes
 import com.getfuckocus.ui.theme.plate
 import com.getfuckocus.ui.theme.recessed
@@ -127,6 +129,9 @@ import com.getfuckocus.ui.theme.circleBevel
 import com.getfuckocus.verify.CheckInResult
 import com.getfuckocus.verify.Verdict
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.compose.runtime.LaunchedEffect
 import java.time.Duration
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
@@ -158,11 +163,19 @@ fun TaskListScreen(
     val serviceEnabled = rememberBlockerServiceEnabled()
 
     val passedSet = remember(passed) { passed.toSet() }
-    val entries = tasks.map { it to taskStatus(it, now, passedSet) }
-    // 연속 달성은 기록이 바뀌거나 날짜가 바뀔 때만 다시 센다 (매초 다시 셀 필요가 없다)
+    // 휴가는 켜고 15분 뒤부터 효과가 나므로 매번 다시 묻는다 (now가 1초마다 바뀐다)
+    val vacationPeriods by container.vacation.periods.collectAsState()
+    val vacationStatus = container.vacation.status(today)
+    val vacationPlan = container.vacation.enforcedPlan()
+    val vacationActive = vacationStatus?.active == true
+    LaunchedEffect(vacationActive) {
+        if (vacationActive) withContext(Dispatchers.Default) { container.deadlineEvaluator.releaseForVacation() }
+    }
+    val entries = tasks.map { it to taskStatus(it, now, passedSet, vacationPlan) }
+    // 연속 달성은 기록이 바뀌거나 날짜·휴가가 바뀔 때만 다시 센다 (매초 다시 셀 필요가 없다)
     val records by remember { dao.observePassRecords() }.collectAsState(initial = emptyList())
-    val streaks = remember(records, tasks, today) {
-        val passes = PassIndex(records)
+    val streaks = remember(records, tasks, today, vacationPeriods) {
+        val passes = PassIndex(records, container.vacation.plan())
         tasks.associate { it.id to History.streak(it, now, passes) }
     }
     val achievementRows by remember { container.achievementDao.observeAll() }.collectAsState(initial = emptyList())
@@ -263,6 +276,20 @@ fun TaskListScreen(
                     )
                 }
             }
+            vacationStatus?.let { v ->
+                item {
+                    val until = vacationDateLabel(v.period.untilDay, today)
+                    FocusNotice(
+                        title = if (v.active) "휴가 중 · ${until}까지" else "${hhmm(v.period.startsAt(now))}부터 휴가",
+                        text = if (v.active) "알림도 잠금도 쉬어요. 연속 기록은 그대로예요"
+                        else "${until}까지 쉬어요. 15분 뒤부터 알림·잠금이 멈춰요",
+                        tone = Tone.Success,
+                        icon = Icons.Default.Home,
+                        actionLabel = if (v.active) "끝내기" else "취소",
+                        onAction = { container.vacation.end() },
+                    )
+                }
+            }
             if (tasks.isNotEmpty()) item { TodayProgressStrip(entries, now) }
             when {
                 currentLock != null -> item {
@@ -288,7 +315,7 @@ fun TaskListScreen(
                         onVerify = { verify(task) },
                     )
                 }
-                tasks.isNotEmpty() -> item { DaySummaryCard(entries) }
+                tasks.isNotEmpty() -> item { DaySummaryCard(entries, onVacation = vacationActive) }
             }
             if (loadedTasks?.isEmpty() == true) {
                 item {
@@ -477,6 +504,16 @@ private fun HeroCard(
 
 private fun hhmm(time: ZonedDateTime) = TaskSchedule.formatMinute(time.hour * 60 + time.minute)
 
+private fun VacationPeriod.startsAt(now: ZonedDateTime): ZonedDateTime =
+    java.time.Instant.ofEpochMilli(startsAtMillis).atZone(now.zone)
+
+/** 휴가 끝나는 날: 오늘·내일은 말로, 그 밖은 "12월 10일" */
+internal fun vacationDateLabel(day: LocalDate, today: LocalDate): String = when (day) {
+    today -> "오늘"
+    today.plusDays(1) -> "내일"
+    else -> "${day.monthValue}월 ${day.dayOfMonth}일"
+}
+
 /**
  * 맨 위 카드의 시간 칸. 남은 시간을 크게 하나만 보여 주고, 그 아래 막대 양 끝에 시작·마감 시각을 단다.
  * 진행 중이 아니면 막대 없이 시간대만 한 줄로 둔다.
@@ -574,7 +611,7 @@ private fun TodayProgressStrip(entries: List<Pair<TaskEntity, TaskStatus>>, now:
     val today = now.toLocalDate()
     val todays = entries.map { it.second }.filter {
         when (it) {
-            TaskStatus.Disabled, is TaskStatus.RestDay -> false
+            TaskStatus.Disabled, is TaskStatus.RestDay, TaskStatus.OnVacation -> false
             is TaskStatus.Upcoming -> it.startsAt.toLocalDate() == today
             else -> true
         }
@@ -788,8 +825,9 @@ private fun LockHeroCard(
 
 /** 지금 할 과제가 없을 때 맨 위 카드: 오늘 상황을 한 줄로 */
 @Composable
-private fun DaySummaryCard(entries: List<Pair<TaskEntity, TaskStatus>>) {
+private fun DaySummaryCard(entries: List<Pair<TaskEntity, TaskStatus>>, onVacation: Boolean) {
     val (message, icon) = when {
+        onVacation -> "휴가 중이에요. 푹 쉬세요" to Icons.Default.Home
         entries.all { it.second is TaskStatus.RestDay || it.second == TaskStatus.Disabled } ->
             "오늘은 쉬는 날이에요" to Icons.Default.Home
         entries.all { it.second == TaskStatus.Done || it.second == TaskStatus.Disabled || it.second is TaskStatus.RestDay } ->
@@ -897,6 +935,7 @@ private fun TaskCard(
             // 완료는 배지와 오른쪽 체크 원으로 충분해서 상태 줄을 따로 두지 않는다
             TaskStatus.Done -> Unit
             TaskStatus.Disabled -> StatusLine("꺼 둔 과제예요 · 눌러서 켤 수 있어요", Icons.Default.Close)
+            TaskStatus.OnVacation -> StatusLine("휴가라 오늘은 쉬어요 · 연속 기록은 그대로예요", Icons.Default.Home)
         }
     }
 }
@@ -986,6 +1025,7 @@ private fun StatusBadge(status: TaskStatus) {
         TaskStatus.Done -> BadgeStyle("완료", PixelIcons.CheckCircle, Chrome.ice, Chrome.teal)
         TaskStatus.Missed -> BadgeStyle("시간 초과", Icons.Default.Warning, Chrome.redSoft, Chrome.redInk)
         TaskStatus.Disabled -> BadgeStyle("꺼짐", Icons.Default.Close, Chrome.white, Chrome.hairline)
+        TaskStatus.OnVacation -> BadgeStyle("휴가", Icons.Default.Home, Chrome.ice, Chrome.teal)
     }
     if (SkinState.isCassette) {
         CrtStatusBadge(status, style.text)
@@ -1008,7 +1048,7 @@ private fun CrtStatusBadge(status: TaskStatus, text: String) {
         is TaskStatus.InProgress -> Chrome.phosphorAmber
         TaskStatus.Missed -> CrtAlert
         TaskStatus.Done -> Chrome.phosphor
-        TaskStatus.Disabled -> Chrome.phosphorDim.copy(alpha = 0.55f)
+        TaskStatus.Disabled, TaskStatus.OnVacation -> Chrome.phosphorDim.copy(alpha = 0.55f)
         else -> Chrome.phosphorDim
     }
     val blinking = status is TaskStatus.InProgress || status == TaskStatus.Missed
