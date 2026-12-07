@@ -155,7 +155,7 @@ fun TitleScreen(onFinished: () -> Unit) {
                     .offset(x = bodyShake.value.dp),
             )
             Spacer(Modifier.height(36.dp))
-            ShadowTitle("getFuck-ocus")
+            ShadowTitle("LockIn")
             Spacer(Modifier.height(10.dp))
             Text(
                 text = "집중 안 하면 잠근다",

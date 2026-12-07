@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "getFuck-ocus"
+rootProject.name = "LockIn"
 include(":app")
