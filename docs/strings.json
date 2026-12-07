@@ -1,31 +1,35 @@
 {
   "summary": {
     "resources": 8,
-    "kotlin_files": 23,
-    "kotlin_strings": 457
+    "kotlin_files": 32,
+    "kotlin_strings": 647
   },
   "resources": {
-    "app_name": "getFuck-ocus",
-    "accessibility_service_label": "getFuck-ocus 화면 잠금",
+    "app_name": "LockIn",
+    "accessibility_service_label": "LockIn 화면 잠금",
     "accessibility_service_description": "과제 마감을 놓치면 허용하지 않은 앱을 열지 못하게 막아요. 지금 열린 앱 이름(패키지명)만 확인하고 화면 내용이나 입력한 글자는 읽지 않아요. 이 화면에서 언제든 끌 수 있어요.",
     "channel_active": "잠금 서비스 상태",
     "channel_alerts": "잠금 알림",
     "channel_reminders": "과제 알림",
-    "notification_active_title": "getFuck-ocus 잠금 서비스 실행 중",
+    "notification_active_title": "LockIn 잠금 서비스 실행 중",
     "notification_active_text": "마감을 놓치면 허용한 앱만 열 수 있어요."
   },
   "kotlin": {
     "data/TaskEntity.kt": [
       {
-        "line": 113,
+        "line": 136,
         "text": "위치 인증은 장소를 지정해야 해요"
       },
       {
-        "line": 114,
-        "text": "NFC 인증은 찍을 태그를 골라야 해요"
+        "line": 137,
+        "text": "NFC 인증은 찍을 태그를 하나 이상 골라야 해요"
       },
       {
-        "line": 115,
+        "line": 139,
+        "text": "스크린샷 인증은 캡처에 보여야 할 단어를 하나 이상 정해야 해요"
+      },
+      {
+        "line": 140,
         "text": "탭 체크는 놓쳐도 앱을 잠글 수 없어요. 억제 화면을 써 보세요"
       }
     ],
@@ -47,80 +51,110 @@
         "text": "NFC 태그를 찍어 체크하세요"
       },
       {
-        "line": 68,
+        "line": 66,
+        "text": "완료 화면을 캡처해 올려 주세요"
+      },
+      {
+        "line": 69,
         "text": "'${task.title}' 시작했어요"
       },
       {
-        "line": 68,
+        "line": 69,
         "text": "${deadlineText}까지 $how."
       },
       {
-        "line": 70,
+        "line": 71,
         "text": "'${task.title}' 마감 ${task.remindBeforeMinutes}분 전"
       },
       {
-        "line": 71,
+        "line": 72,
         "text": "${deadlineText}까지 체크해 주세요."
       },
       {
-        "line": 72,
+        "line": 73,
         "text": "${deadlineText}까지 인증하지 않으면 화면 위로 문구가 계속 지나가요."
       },
       {
-        "line": 73,
+        "line": 74,
         "text": "${deadlineText}까지 인증하지 않으면 잠겨요."
       },
       {
-        "line": 93,
+        "line": 94,
         "text": "완료"
       },
       {
-        "line": 104,
+        "line": 105,
         "text": "늦었지만 기록했어요."
       },
       {
-        "line": 104,
+        "line": 105,
         "text": "완료했어요. 잘했어요!"
       },
       {
-        "line": 146,
+        "line": 147,
         "text": "'$taskTitle' 마감을 놓쳤지만 잠금 서비스가 꺼져 있어 ${if (nag) \"문구를 띄우지\" else \"잠그지\"} 못했어요. 눌러서 켜 주세요."
       },
       {
-        "line": 149,
+        "line": 150,
         "text": "'$taskTitle' 마감을 놓쳤어요. 인증할 때까지 1분마다 화면 위로 문구가 지나가요. 눌러서 인증하세요."
       },
       {
-        "line": 151,
+        "line": 152,
         "text": "'$taskTitle' 마감을 놓쳐서 잠겼어요. 지금 인증하면 풀려요."
       },
       {
-        "line": 159,
+        "line": 160,
         "text": "잠금 서비스가 꺼져 있어요"
       },
       {
-        "line": 160,
+        "line": 161,
         "text": "아직 안 했어요"
       },
       {
-        "line": 161,
+        "line": 162,
         "text": "잠금 중"
       }
     ],
     "nfc/NfcTags.kt": [
       {
-        "line": 24,
+        "line": 16,
         "text": "이미 '$registeredName'(으)로 등록된 태그예요"
       },
       {
-        "line": 27,
+        "line": 19,
         "text": "처음 찍은 태그와 달라요. 같은 태그를 다시 대 주세요. 계속 다르다면 등록할 수 없는 카드예요"
       }
     ],
     "place/ReverseGeocoder.kt": [
       {
-        "line": 94,
+        "line": 113,
         "text": "대한민국"
+      }
+    ],
+    "task/Achievements.kt": [
+      {
+        "line": 14,
+        "text": "작심삼일 돌파"
+      },
+      {
+        "line": 15,
+        "text": "일주일 버팀"
+      },
+      {
+        "line": 16,
+        "text": "습관 냄새가 난다"
+      },
+      {
+        "line": 17,
+        "text": "한 달 생존"
+      },
+      {
+        "line": 18,
+        "text": "반백 번 출석"
+      },
+      {
+        "line": 19,
+        "text": "사람 됐다"
       }
     ],
     "task/OccurrenceGuard.kt": [
@@ -259,199 +293,269 @@
     ],
     "ui/CaptureScreen.kt": [
       {
-        "line": 140,
+        "line": 145,
         "text": "인증"
       },
       {
-        "line": 183,
+        "line": 188,
         "text": "사진을 확인하는 중…"
       },
       {
-        "line": 188,
+        "line": 193,
         "text": "카메라 권한이 필요해요"
       },
       {
-        "line": 190,
+        "line": 195,
         "text": "권한 허용"
       },
       {
-        "line": 213,
+        "line": 218,
         "text": "촬영에 실패했어요: ${e.message}"
       },
       {
-        "line": 224,
+        "line": 229,
         "text": "확인 중…"
       },
       {
-        "line": 224,
+        "line": 229,
         "text": "눌러서 찍기"
       },
       {
-        "line": 271,
+        "line": 276,
         "text": "통과 조건"
       },
       {
-        "line": 276,
+        "line": 281,
         "text": "마감 전 촬영"
       },
       {
-        "line": 278,
-        "text": "지정 장소 ${task.geoRadiusMeters!!.toInt()}m 이내"
+        "line": 283,
+        "text": "지정 장소 ${radius.toInt()}m 이내"
       },
       {
-        "line": 281,
+        "line": 286,
         "text": "${labels.joinToString(\" · \")} 중 하나"
       },
       {
-        "line": 327,
+        "line": 303,
         "text": "촬영해서 인증"
       },
       {
-        "line": 379,
+        "line": 351,
+        "text": "촬영해서 인증"
+      },
+      {
+        "line": 403,
         "text": "인증 성공"
       },
       {
-        "line": 379,
+        "line": 403,
         "text": "인증 실패"
       },
       {
-        "line": 386,
+        "line": 410,
         "text": "잠금이 해제됐어요"
       },
       {
-        "line": 387,
+        "line": 411,
         "text": "이번 회차를 완료했어요"
       },
       {
-        "line": 388,
+        "line": 412,
         "text": "맞지 않은 조건 ${reasons.size}개"
       },
       {
-        "line": 425,
+        "line": 449,
         "text": "통과한 라벨"
       },
       {
-        "line": 443,
+        "line": 467,
         "text": "확인"
       },
       {
-        "line": 445,
+        "line": 469,
         "text": "다시 찍기"
       },
       {
-        "line": 447,
+        "line": 471,
         "text": "나가기"
       }
     ],
     "ui/CheckInScreen.kt": [
       {
-        "line": 108,
+        "line": 132,
         "text": "체크"
       },
       {
-        "line": 130,
-        "text": "정한 장소에서 체크해요"
-      },
-      {
-        "line": 131,
-        "text": "누르면 지금 위치가 정한 장소 ${t.geoRadiusMeters?.toInt() ?: 0}m 안인지 한 번 확인해요"
-      },
-      {
-        "line": 139,
-        "text": "했으면 눌러 주세요"
-      },
-      {
-        "line": 140,
-        "text": "버튼 한 번으로 이번 회차를 기록해요"
-      },
-      {
-        "line": 148,
-        "text": "위치 권한이 없어 장소를 확인할 수 없어요"
-      },
-      {
-        "line": 153,
+        "line": 158,
         "text": "체크하지 못했어요"
       },
       {
-        "line": 162,
-        "text": "고른 태그 찍기"
+        "line": 169,
+        "text": "정한 장소에서 체크해요"
       },
       {
-        "line": 166,
-        "text": "다른 태그 찍기"
+        "line": 170,
+        "text": "누르면 지금 위치가 정한 장소 ${t.geoRadiusMeters?.toInt() ?: 0}m 안인지 한 번 확인해요"
       },
       {
-        "line": 171,
-        "text": "디버그 빌드에서만 보이는 시험용 버튼이에요"
+        "line": 178,
+        "text": "했으면 눌러 주세요"
       },
       {
-        "line": 194,
+        "line": 179,
+        "text": "버튼 한 번으로 이번 회차를 기록해요"
+      },
+      {
+        "line": 187,
+        "text": "위치 권한이 없어 장소를 확인할 수 없어요"
+      },
+      {
+        "line": 203,
+        "text": "체크하지 못했어요"
+      },
+      {
+        "line": 230,
         "text": "확인하는 중…"
       },
       {
-        "line": 207,
+        "line": 243,
+        "text": "완료 화면 캡처를 골라 주세요"
+      },
+      {
+        "line": 245,
+        "text": "인증 시간 안에 찍은 캡처에 "
+      },
+      {
+        "line": 245,
+        "text": " 글자와 그 옆에 기록된 시각이 보이면 체크돼요. 캡처는 기기 안에서만 읽어요."
+      },
+      {
+        "line": 250,
+        "text": "캡처 읽는 중…"
+      },
+      {
+        "line": 250,
+        "text": "캡처 고르기"
+      },
+      {
+        "line": 264,
+        "text": "캡처에서 읽은 글자"
+      },
+      {
+        "line": 265,
+        "text": "단어가 다르게 읽혔다면 과제 편집에서 단어를 바꿔 보세요"
+      },
+      {
+        "line": 269,
+        "text": "읽힌 글자가 없어요"
+      },
+      {
+        "line": 281,
         "text": "이 기기에는 NFC가 없어 태그를 읽을 수 없어요"
       },
       {
-        "line": 208,
+        "line": 282,
         "text": "NFC가 꺼져 있어요. 설정에서 켜고 돌아오면 바로 읽어요"
       },
       {
-        "line": 211,
+        "line": 285,
         "text": "태그를 폰 뒷면에 대 주세요"
       },
       {
-        "line": 211,
-        "text": "'${it.name}' 태그"
+        "line": 286,
+        "text": "'${list[0].name}' 태그"
       },
       {
-        "line": 219,
+        "line": 286,
+        "text": " 중 하나"
+      },
+      {
+        "line": 296,
         "text": "확인하는 중…"
       },
       {
-        "line": 219,
+        "line": 297,
+        "text": "고른 태그 중 아무거나 하나를 찍으면 바로 체크돼요"
+      },
+      {
+        "line": 298,
         "text": "이 과제에 고른 태그를 찍으면 바로 체크돼요"
       },
       {
-        "line": 229,
+        "line": 309,
         "text": "늦었지만 기록했어요"
       },
       {
-        "line": 229,
+        "line": 309,
         "text": "완료했어요"
       },
       {
-        "line": 234,
+        "line": 314,
         "text": "잠금이 풀렸어요. 다음엔 제때 해 봐요"
       },
       {
-        "line": 234,
+        "line": 314,
         "text": "잘했어요! 오늘 회차를 마쳤어요"
       },
       {
-        "line": 238,
+        "line": 318,
         "text": "닫기"
+      }
+    ],
+    "ui/components/AchievementComponents.kt": [
+      {
+        "line": 200,
+        "text": "업적 ${owned.count { AchievementTier.of(it) != null }}/${AchievementTier.entries.size}"
+      },
+      {
+        "line": 205,
+        "text": "아직 없음"
+      },
+      {
+        "line": 214,
+        "text": "연속 ${streak}회"
+      },
+      {
+        "line": 216,
+        "text": "다음 업적까지 ${it.milestone - streak}회"
+      },
+      {
+        "line": 216,
+        "text": "모든 업적 달성"
+      },
+      {
+        "line": 303,
+        "text": "닫기"
+      },
+      {
+        "line": 320,
+        "text": "업적 달성!"
+      },
+      {
+        "line": 329,
+        "text": "'${content.taskTitle}' ${content.tier.milestone}번 연속 성공"
       }
     ],
     "ui/components/FocusComponents.kt": [
       {
-        "line": 535,
+        "line": 605,
         "text": "$title 접기"
       },
       {
-        "line": 535,
+        "line": 605,
         "text": "$title 펼치기"
       },
       {
-        "line": 612,
+        "line": 690,
         "text": "뒤로"
       },
       {
-        "line": 664,
+        "line": 752,
         "text": "취소"
       },
       {
-        "line": 713,
+        "line": 801,
         "text": "확인"
       }
     ],
@@ -495,147 +599,231 @@
     ],
     "ui/HistoryScreen.kt": [
       {
-        "line": 102,
+        "line": 120,
         "text": "기록"
       },
       {
-        "line": 102,
+        "line": 120,
         "text": "날짜를 누르면 아래에 그날 기록이 나와요"
       },
       {
-        "line": 129,
+        "line": 148,
         "text": "연속 달성"
       },
       {
-        "line": 129,
+        "line": 148,
         "text": "마감 전에 연달아 통과한 횟수예요"
       },
       {
-        "line": 131,
+        "line": 150,
         "text": "아직 과제가 없어요"
       },
       {
-        "line": 159,
+        "line": 181,
         "text": "${streak}일 연속"
       },
       {
-        "line": 193,
+        "line": 185,
+        "text": "일 연속"
+      },
+      {
+        "line": 188,
+        "text": "${streak}일 연속"
+      },
+      {
+        "line": 222,
         "text": "${month.year}년 ${month.monthValue}월"
       },
       {
-        "line": 197,
+        "line": 228,
+        "text": " 년 "
+      },
+      {
+        "line": 230,
+        "text": " 월"
+      },
+      {
+        "line": 237,
         "text": "이전 달"
       },
       {
-        "line": 200,
+        "line": 238,
+        "text": "이전 달"
+      },
+      {
+        "line": 242,
         "text": "다음 달"
       },
       {
-        "line": 211,
+        "line": 245,
+        "text": "다음 달"
+      },
+      {
+        "line": 251,
+        "text": "이전 달"
+      },
+      {
+        "line": 254,
+        "text": "다음 달"
+      },
+      {
+        "line": 265,
         "text": "완료율"
       },
       {
-        "line": 217,
-        "text": "통과"
-      },
-      {
-        "line": 218,
-        "text": "${passedCount + lateCount}회"
-      },
-      {
-        "line": 219,
-        "text": "늦게 $lateCount"
-      },
-      {
-        "line": 225,
-        "text": "놓침"
-      },
-      {
-        "line": 226,
-        "text": "${missedCount}회"
-      },
-      {
         "line": 271,
-        "text": "오늘"
+        "text": "통과"
       },
       {
         "line": 272,
+        "text": "${passedCount + lateCount}회"
+      },
+      {
+        "line": 273,
+        "text": "늦게 $lateCount"
+      },
+      {
+        "line": 279,
+        "text": "시간 초과"
+      },
+      {
+        "line": 280,
+        "text": "${missedCount}회"
+      },
+      {
+        "line": 345,
+        "text": "오늘"
+      },
+      {
+        "line": 346,
         "text": "선택한 날"
       },
       {
-        "line": 281,
-        "text": "통과"
+        "line": 411,
+        "text": "오늘"
       },
       {
-        "line": 282,
-        "text": "일부"
+        "line": 412,
+        "text": "선택한 날"
       },
       {
-        "line": 283,
-        "text": "놓침"
-      },
-      {
-        "line": 284,
-        "text": "마감 전"
-      },
-      {
-        "line": 285,
-        "text": "없음"
-      },
-      {
-        "line": 305,
+        "line": 446,
         "text": "${date.monthValue}월 ${date.dayOfMonth}일 기록 보기"
       },
       {
-        "line": 365,
-        "text": "${date.monthValue}월 ${date.dayOfMonth}일 ${TaskSchedule.dayName(date.dayOfWeek)}요일"
-      },
-      {
-        "line": 366,
-        "text": "과제 ${occurrences.size}개 · 통과 $passedN · 놓침 $missedN"
-      },
-      {
-        "line": 370,
-        "text": "이날은 과제가 없었어요"
-      },
-      {
-        "line": 394,
-        "text": "인증 시도가 없어요"
-      },
-      {
-        "line": 405,
+        "line": 484,
         "text": "통과"
       },
       {
-        "line": 406,
-        "text": "늦게 통과"
+        "line": 485,
+        "text": "일부"
       },
       {
-        "line": 407,
-        "text": "놓침"
+        "line": 486,
+        "text": "시간 초과"
       },
       {
-        "line": 408,
+        "line": 487,
         "text": "마감 전"
       },
       {
-        "line": 423,
+        "line": 488,
+        "text": "없음"
+      },
+      {
+        "line": 508,
+        "text": "${date.monthValue}월 ${date.dayOfMonth}일 기록 보기"
+      },
+      {
+        "line": 568,
+        "text": "${date.monthValue}월 ${date.dayOfMonth}일 ${TaskSchedule.dayName(date.dayOfWeek)}요일"
+      },
+      {
+        "line": 569,
+        "text": "과제 ${occurrences.size}개 · 통과 $passedN · 시간 초과 $missedN"
+      },
+      {
+        "line": 575,
+        "text": " 월 "
+      },
+      {
+        "line": 577,
+        "text": " 일 "
+      },
+      {
+        "line": 579,
+        "text": " 요일"
+      },
+      {
+        "line": 584,
+        "text": "이날은 과제가 없었어요"
+      },
+      {
+        "line": 612,
+        "text": "인증 시도가 없어요"
+      },
+      {
+        "line": 627,
         "text": "통과"
       },
       {
-        "line": 423,
+        "line": 628,
+        "text": "늦게 통과"
+      },
+      {
+        "line": 629,
+        "text": "시간 초과"
+      },
+      {
+        "line": 630,
+        "text": "마감 전"
+      },
+      {
+        "line": 651,
+        "text": "  인증 시도 없음"
+      },
+      {
+        "line": 671,
+        "text": "통과"
+      },
+      {
+        "line": 671,
         "text": "실패"
       },
       {
-        "line": 451,
+        "line": 691,
+        "text": "통과"
+      },
+      {
+        "line": 692,
+        "text": "늦게 통과"
+      },
+      {
+        "line": 693,
+        "text": "시간 초과"
+      },
+      {
+        "line": 694,
+        "text": "마감 전"
+      },
+      {
+        "line": 710,
+        "text": "통과"
+      },
+      {
+        "line": 710,
+        "text": "실패"
+      },
+      {
+        "line": 738,
         "text": "${method.title} ${if (passed) \"통과\" else \"실패\"}"
       },
       {
-        "line": 479,
+        "line": 766,
         "text": "인증 사진"
       },
       {
-        "line": 481,
+        "line": 768,
         "text": "사진\n없음"
       }
     ],
@@ -721,1052 +909,1582 @@
     ],
     "ui/NfcTagScreens.kt": [
       {
-        "line": 80,
+        "line": 126,
         "text": "yyyy.M.d 등록"
       },
       {
-        "line": 94,
+        "line": 171,
         "text": "NFC 태그"
       },
       {
-        "line": 95,
+        "line": 172,
         "text": "${it.size}개 등록 · 체크할 때 찍을 태그예요"
       },
       {
-        "line": 100,
+        "line": 176,
         "text": "NFC 태그 추가"
       },
       {
-        "line": 111,
+        "line": 189,
         "text": "아직 등록한 태그가 없어요"
       },
       {
-        "line": 112,
+        "line": 190,
         "text": "약통, 책상, 현관처럼 과제하는 곳에 NFC 스티커를 붙여 두세요. 교통카드나 출입카드도 돼요"
       },
       {
-        "line": 115,
+        "line": 193,
         "text": "첫 태그 등록하기"
       },
       {
-        "line": 132,
+        "line": 215,
+        "text": "등록하지 않은 태그예요. + 를 눌러 등록할 수 있어요"
+      },
+      {
+        "line": 239,
         "text": "'${tag.name}' 태그는 지울 수 없어요"
       },
       {
-        "line": 134,
+        "line": 241,
         "text": "확인"
       },
       {
-        "line": 135,
+        "line": 242,
         "text": "닫기"
       },
       {
-        "line": 139,
+        "line": 246,
         "text": "${users.joinToString(\", \") { \"'$it'\" }} 과제에서 쓰는 중이에요. 과제 편집에서 다른 태그나 인증 방식으로 바꾼 뒤 지워 주세요."
       },
       {
-        "line": 147,
+        "line": 254,
         "text": "'${tag.name}' 태그를 지울까요?"
       },
       {
-        "line": 149,
+        "line": 256,
         "text": "지우기"
       },
       {
-        "line": 156,
+        "line": 268,
+        "text": " 과제에서도 이 태그가 빠져요. 남은 태그로는 계속 체크할 수 있어요."
+      },
+      {
+        "line": 273,
         "text": "다시 쓰려면 태그를 새로 등록해야 해요."
       },
       {
-        "line": 196,
+        "line": 321,
+        "text": "이름 바꾸기"
+      },
+      {
+        "line": 397,
+        "text": "'${tag.name}' 메뉴"
+      },
+      {
+        "line": 403,
+        "text": "이름 바꾸기"
+      },
+      {
+        "line": 407,
         "text": "삭제"
       },
       {
-        "line": 230,
-        "text": "태그 ${dao.count() + 1}"
+        "line": 420,
+        "text": "이름 바꾸기"
       },
       {
-        "line": 240,
-        "text": "이미 '${registered.name}'(으)로 등록된 태그예요"
+        "line": 428,
+        "text": "삭제"
       },
       {
-        "line": 249,
-        "text": "NFC 태그 추가"
+        "line": 552,
+        "text": "태그 이름 바꾸기"
       },
       {
-        "line": 264,
-        "text": "이 기기에서는 NFC를 쓸 수 없어요"
-      },
-      {
-        "line": 265,
-        "text": "NFC가 없는 기기예요. NFC가 있는 폰에서 등록해 주세요"
-      },
-      {
-        "line": 270,
-        "text": "켜고 돌아오면 바로 읽을 수 있어요"
-      },
-      {
-        "line": 271,
-        "text": "NFC가 꺼져 있어요"
-      },
-      {
-        "line": 274,
-        "text": "NFC 설정"
-      },
-      {
-        "line": 282,
-        "text": "폰 뒷면에 태그를 대 주세요"
-      },
-      {
-        "line": 283,
-        "text": "보통 카메라 아래쪽에 NFC 안테나가 있어요. 태그를 대고 1초쯤 기다려 주세요"
-      },
-      {
-        "line": 288,
-        "text": "한 번 더 대 주세요"
-      },
-      {
-        "line": 289,
-        "text": "태그를 폰에서 뗐다가 다시 대 주세요. 같은 태그인지 확인해요"
-      },
-      {
-        "line": 293,
-        "text": "인식 완료"
-      },
-      {
-        "line": 293,
-        "text": "이름을 붙여 주세요"
-      },
-      {
-        "line": 294,
-        "text": "같은 태그인지 확인했어요"
-      },
-      {
-        "line": 298,
-        "text": "태그 이름"
-      },
-      {
-        "line": 299,
-        "text": "예: 책상, 약통, 현관"
-      },
-      {
-        "line": 304,
+        "line": 554,
         "text": "저장"
       },
       {
-        "line": 311,
+        "line": 557,
+        "text": "어디에 붙인 태그인지 알아보기 쉽게 지어 주세요"
+      },
+      {
+        "line": 561,
+        "text": "태그 이름"
+      },
+      {
+        "line": 562,
+        "text": "예: 책상, 약통, 현관"
+      },
+      {
+        "line": 640,
+        "text": "태그 ${dao.count() + 1}"
+      },
+      {
+        "line": 650,
+        "text": "이미 '${registered.name}'(으)로 등록된 태그예요"
+      },
+      {
+        "line": 659,
+        "text": "NFC 태그 추가"
+      },
+      {
+        "line": 674,
+        "text": "이 기기에서는 NFC를 쓸 수 없어요"
+      },
+      {
+        "line": 675,
+        "text": "NFC가 없는 기기예요. NFC가 있는 폰에서 등록해 주세요"
+      },
+      {
+        "line": 680,
+        "text": "켜고 돌아오면 바로 읽을 수 있어요"
+      },
+      {
+        "line": 681,
+        "text": "NFC가 꺼져 있어요"
+      },
+      {
+        "line": 684,
+        "text": "NFC 설정"
+      },
+      {
+        "line": 692,
+        "text": "폰 뒷면에 태그를 대 주세요"
+      },
+      {
+        "line": 693,
+        "text": "보통 카메라 아래쪽에 NFC 안테나가 있어요. 태그를 대고 1초쯤 기다려 주세요"
+      },
+      {
+        "line": 698,
+        "text": "한 번 더 대 주세요"
+      },
+      {
+        "line": 699,
+        "text": "태그를 폰에서 뗐다가 다시 대 주세요. 같은 태그인지 확인해요"
+      },
+      {
+        "line": 703,
+        "text": "인식 완료"
+      },
+      {
+        "line": 703,
+        "text": "이름을 붙여 주세요"
+      },
+      {
+        "line": 704,
+        "text": "같은 태그인지 확인했어요"
+      },
+      {
+        "line": 708,
+        "text": "태그 이름"
+      },
+      {
+        "line": 709,
+        "text": "예: 책상, 약통, 현관"
+      },
+      {
+        "line": 714,
+        "text": "저장"
+      },
+      {
+        "line": 721,
         "text": "다시 찍기"
       },
       {
-        "line": 325,
-        "text": "가짜 태그 찍기 (디버그 빌드 전용)"
-      },
-      {
-        "line": 348,
+        "line": 749,
         "text": "인식 대기 중"
       },
       {
-        "line": 348,
+        "line": 749,
         "text": "NFC를 켜면 인식을 시작해요"
       },
       {
-        "line": 379,
+        "line": 780,
         "text": "1 태그 대기"
       },
       {
-        "line": 379,
+        "line": 780,
         "text": "2 한 번 더"
       },
       {
-        "line": 379,
+        "line": 780,
         "text": "완료"
+      }
+    ],
+    "ui/PlaceMissScreen.kt": [
+      {
+        "line": 82,
+        "text": "장소에서 벗어났어요"
+      },
+      {
+        "line": 83,
+        "text": "'$taskTitle' 위치 체크"
+      },
+      {
+        "line": 114,
+        "text": "닫기"
+      },
+      {
+        "line": 119,
+        "text": "확인하는 중…"
+      },
+      {
+        "line": 119,
+        "text": "다시 확인하기"
+      },
+      {
+        "line": 142,
+        "text": "지금 위치"
+      },
+      {
+        "line": 146,
+        "text": "정한 장소"
+      },
+      {
+        "line": 234,
+        "text": "정한 장소까지 직선거리"
+      },
+      {
+        "line": 244,
+        "text": "${directionOf(miss.bearingDegrees)} 쪽"
+      },
+      {
+        "line": 251,
+        "text": "반경 ${miss.radiusMeters.roundToInt()}m 안까지 ${formatDistance(miss.toEdgeMeters)} 더 가야 해요"
+      },
+      {
+        "line": 256,
+        "text": "지금 위치 오차 ±${miss.accuracyMeters.roundToInt()}m"
+      },
+      {
+        "line": 269,
+        "text": "지정한 장소에서"
+      },
+      {
+        "line": 280,
+        "text": "북"
+      },
+      {
+        "line": 280,
+        "text": "북동"
+      },
+      {
+        "line": 280,
+        "text": "동"
+      },
+      {
+        "line": 280,
+        "text": "남동"
+      },
+      {
+        "line": 280,
+        "text": "남"
+      },
+      {
+        "line": 280,
+        "text": "남서"
+      },
+      {
+        "line": 280,
+        "text": "서"
+      },
+      {
+        "line": 280,
+        "text": "북서"
       }
     ],
     "ui/PlacePickerScreen.kt": [
       {
-        "line": 276,
+        "line": 285,
         "text": "장소 선택"
       },
       {
-        "line": 406,
+        "line": 425,
         "text": "지도를 움직여 핀을 옮겨 주세요"
       },
       {
-        "line": 423,
+        "line": 442,
         "text": "선택한 위치"
       },
       {
-        "line": 425,
+        "line": 444,
         "text": "주소 확인 중…"
       },
       {
-        "line": 426,
+        "line": 445,
         "text": "주소를 확인할 수 없어요"
       },
       {
-        "line": 443,
+        "line": 462,
         "text": "적용 반경"
       },
       {
-        "line": 483,
+        "line": 502,
         "text": "기기 설정에서 위치 권한을 허용해 주세요"
       },
       {
-        "line": 484,
+        "line": 503,
         "text": "설정"
       },
       {
-        "line": 487,
+        "line": 506,
         "text": "기기의 위치 서비스가 꺼져 있어요"
       },
       {
-        "line": 488,
+        "line": 507,
         "text": "켜기"
       },
       {
-        "line": 490,
+        "line": 509,
         "text": "현재 위치를 확인하지 못했어요. 다시 시도해 주세요"
       },
       {
-        "line": 493,
+        "line": 512,
         "text": "좌표가 올바르지 않아요. 지도를 다시 움직여 주세요"
       },
       {
-        "line": 495,
+        "line": 514,
         "text": "이 장소로 정하기"
       },
       {
-        "line": 556,
+        "line": 623,
         "text": "고를 장소"
       },
       {
-        "line": 590,
+        "line": 654,
         "text": "현재 위치 찾는 중"
       },
       {
-        "line": 590,
+        "line": 654,
+        "text": "현재 위치로 이동"
+      },
+      {
+        "line": 666,
+        "text": "현재 위치 찾는 중"
+      },
+      {
+        "line": 666,
         "text": "현재 위치로 이동"
       }
     ],
     "ui/SettingsScreen.kt": [
       {
-        "line": 113,
+        "line": 139,
         "text": "설정"
       },
       {
-        "line": 119,
+        "line": 145,
         "text": "잠금 관리"
       },
       {
-        "line": 124,
+        "line": 150,
         "text": "잠금 서비스"
       },
       {
-        "line": 125,
+        "line": 151,
         "text": "마감을 놓쳤을 때 앱을 잠그거나 억제 화면을 띄워요"
       },
       {
-        "line": 134,
+        "line": 160,
         "text": "꺼져 있으면 마감을 놓쳐도 잠금이나 억제 화면 없이 알림만 와요"
       },
       {
-        "line": 139,
+        "line": 165,
         "text": "TIP. 지금 열린 앱 이름만 확인해요. 화면 내용과 입력한 글자는 읽지 않고 기기 밖으로도 보내지 않아요"
       },
       {
-        "line": 146,
+        "line": 174,
         "text": "앱 관리"
       },
       {
-        "line": 150,
+        "line": 178,
         "text": "잠금 예외 앱"
       },
       {
-        "line": 151,
+        "line": 179,
         "text": "잠금 중에도 열 수 있는 앱을 골라요"
       },
       {
-        "line": 152,
+        "line": 180,
         "text": "${it}개 허용"
       },
       {
-        "line": 158,
+        "line": 186,
         "text": "권한"
       },
       {
-        "line": 161,
+        "line": 189,
         "text": "TIP. 허용한 권한은 누르면 시스템 설정에서 끌 수 있어요"
       },
       {
-        "line": 169,
+        "line": 197,
         "text": "알림"
       },
       {
-        "line": 170,
+        "line": 198,
         "text": "시작·마감 알림과 잠금 상태를 알려 줘요"
       },
       {
-        "line": 172,
+        "line": 200,
         "text": "알림이 꺼져 있으면 마감이 다가와도 알 수 없어요"
       },
       {
-        "line": 182,
+        "line": 210,
         "text": "카메라"
       },
       {
-        "line": 183,
+        "line": 211,
         "text": "사진 인증 과제를 찍을 때만 써요"
       },
       {
-        "line": 185,
+        "line": 213,
         "text": "카메라가 없으면 사진 인증을 할 수 없어요"
       },
       {
-        "line": 195,
+        "line": 223,
         "text": "위치"
       },
       {
-        "line": 196,
+        "line": 224,
         "text": "장소를 확인하는 인증 때만 한 번 재요. 백그라운드 위치는 쓰지 않아요"
       },
       {
-        "line": 198,
+        "line": 226,
         "text": "위치가 없으면 장소를 확인하는 인증을 할 수 없어요"
       },
       {
-        "line": 206,
+        "line": 234,
+        "text": "화면 스킨"
+      },
+      {
+        "line": 237,
         "text": "기타"
       },
       {
-        "line": 210,
+        "line": 241,
         "text": "앱 정보 · 삭제"
       },
       {
-        "line": 211,
+        "line": 242,
         "text": "시스템 앱 정보 화면을 열어요. 언제든 지울 수 있어요"
       },
       {
-        "line": 237,
+        "line": 269,
         "text": "허용됨"
       },
       {
-        "line": 237,
+        "line": 269,
         "text": "허용 안 함"
       },
       {
-        "line": 247,
+        "line": 279,
         "text": "허용"
       },
       {
-        "line": 358,
+        "line": 390,
         "text": "켜짐"
       },
       {
-        "line": 358,
+        "line": 390,
         "text": "꺼짐"
+      },
+      {
+        "line": 409,
+        "text": "오늘만"
+      },
+      {
+        "line": 409,
+        "text": "3일"
+      },
+      {
+        "line": 409,
+        "text": "1주일"
+      },
+      {
+        "line": 414,
+        "text": "휴가 모드"
+      },
+      {
+        "line": 415,
+        "text": "정한 날까지 모든 과제를 쉬어요. 알림·잠금이 멈추고 연속 기록은 끊기지 않아요"
+      },
+      {
+        "line": 419,
+        "text": "${vacationDateLabel(status.period.untilDay, today)}까지"
+      },
+      {
+        "line": 422,
+        "text": "${TaskSchedule.formatMinute(at.hour * 60 + at.minute)}부터"
+      },
+      {
+        "line": 428,
+        "text": "언제까지 쉴까요?"
+      },
+      {
+        "line": 428,
+        "text": "끝나는 날 바꾸기"
+      },
+      {
+        "line": 442,
+        "text": "날짜"
+      },
+      {
+        "line": 451,
+        "text": "휴가 끝내기"
+      },
+      {
+        "line": 451,
+        "text": "휴가 취소"
+      },
+      {
+        "line": 459,
+        "text": "TIP. 켜고 15분 뒤부터 쉬어요. 그때 걸려 있던 잠금도 풀려요. 이미 놓친 회차는 기록에 그대로 남아요"
+      },
+      {
+        "line": 467,
+        "text": "${vacationDateLabel(day, today)}까지 쉴까요?"
+      },
+      {
+        "line": 469,
+        "text": "휴가 시작"
+      },
+      {
+        "line": 476,
+        "text": "15분 뒤부터 ${vacationDateLabel(day, today)} 끝까지 모든 과제의 알림·잠금·억제 화면이 멈춰요. 연속 기록은 끊기지 않고, 언제든 일찍 끝낼 수 있어요."
+      },
+      {
+        "line": 503,
+        "text": "고르기"
+      },
+      {
+        "line": 505,
+        "text": "취소"
+      },
+      {
+        "line": 544,
+        "text": "${skin.label} 스킨 쓰기"
+      },
+      {
+        "line": 547,
+        "text": "${skin.label} 스킨"
       }
     ],
     "ui/TaskEditScreen.kt": [
       {
-        "line": 222,
+        "line": 185,
         "text": "현재 위치 확인 중…"
       },
       {
-        "line": 225,
+        "line": 188,
         "text": "위치를 가져오지 못했어요"
       },
       {
-        "line": 238,
+        "line": 201,
         "text": "위치 권한이 없어 장소를 지정할 수 없어요"
       },
       {
-        "line": 296,
+        "line": 268,
         "text": "이미지 ${failed}장을 불러오지 못했어요"
       },
       {
-        "line": 305,
+        "line": 281,
         "text": "과제 이름을 입력하세요"
       },
       {
-        "line": 306,
+        "line": 282,
         "text": "소요 시간은 1분 이상이어야 해요"
       },
       {
-        "line": 307,
+        "line": 283,
         "text": "반복할 요일을 하나 이상 골라 주세요"
       },
       {
-        "line": 367,
+        "line": 346,
         "text": "새 과제"
       },
       {
-        "line": 367,
+        "line": 346,
         "text": "과제 편집"
       },
       {
-        "line": 368,
+        "line": 347,
         "text": "이름과 시간만 정하면 바로 만들 수 있어요"
       },
       {
-        "line": 368,
+        "line": 347,
         "text": "'$it' 설정"
       },
       {
-        "line": 374,
+        "line": 353,
         "text": "삭제"
       },
       {
-        "line": 396,
+        "line": 375,
         "text": "과제 만들기"
       },
       {
-        "line": 396,
+        "line": 375,
         "text": "저장"
       },
       {
-        "line": 414,
+        "line": 394,
         "text": "지금은 이름과 알림만 바꿀 수 있어요"
       },
       {
-        "line": 417,
-        "text": "기본 정보"
-      },
-      {
-        "line": 419,
-        "text": "어떤 일을 할까요?"
-      },
-      {
-        "line": 423,
-        "text": "과제 이름"
-      },
-      {
-        "line": 424,
-        "text": "예: 아침 운동"
-      },
-      {
-        "line": 427,
-        "text": "사용"
-      },
-      {
-        "line": 427,
-        "text": "끄면 알림·억제 화면·잠금이 모두 멈춰요"
-      },
-      {
-        "line": 432,
-        "text": "인증 방식"
-      },
-      {
-        "line": 435,
-        "text": "버튼 한 번"
-      },
-      {
-        "line": 435,
-        "text": "카메라로 찍기"
-      },
-      {
-        "line": 436,
-        "text": "정한 곳에서"
-      },
-      {
-        "line": 436,
-        "text": "태그 찍기"
-      },
-      {
-        "line": 455,
-        "text": "버튼 한 번이나 알림의 \"완료\"로 체크해요. 약 먹기처럼 가벼운 일과에 맞아요."
-      },
-      {
-        "line": 457,
-        "text": "앱 카메라로 찍어서 인증해요. 장소와 사진에 보일 것도 정할 수 있어요."
-      },
-      {
-        "line": 459,
-        "text": "정해 둔 장소 근처에서 버튼을 눌러 체크해요. 출퇴근, 헬스장 가기에 맞아요. 아래에서 장소를 꼭 정해 주세요."
-      },
-      {
-        "line": 461,
-        "text": "등록한 NFC 태그를 폰에 대서 체크해요. 약통, 책상처럼 그 자리에 가야 하는 일에 맞아요."
-      },
-      {
-        "line": 468,
-        "text": "찍을 태그"
-      },
-      {
-        "line": 468,
-        "text": "이 과제는 고른 태그로만 체크돼요"
-      },
-      {
-        "line": 471,
-        "text": "등록한 태그가 없어요. 먼저 태그를 등록해 주세요"
-      },
-      {
-        "line": 474,
-        "text": "등록"
-      },
-      {
-        "line": 491,
-        "text": "새 태그"
-      },
-      {
-        "line": 498,
-        "text": "사진 조건"
-      },
-      {
-        "line": 498,
-        "text": "선택 · 아래 라벨 중 하나가 사진에 보이면 통과해요"
-      },
-      {
-        "line": 500,
-        "text": "추가한 조건이 없어요 · 무엇이 찍혀도 통과해요"
-      },
-      {
-        "line": 500,
-        "text": "추가한 조건 ${labels.size}개 · 누르면 빠져요"
-      },
-      {
-        "line": 526,
-        "text": "라벨 추가"
-      },
-      {
-        "line": 527,
-        "text": "영문, 예: Dog"
-      },
-      {
-        "line": 534,
-        "text": "라벨 추가"
-      },
-      {
-        "line": 545,
-        "text": "최근 사진에서 인식된 라벨 · 눌러서 추가"
-      },
-      {
-        "line": 566,
-        "text": "일정 설정"
-      },
-      {
-        "line": 575,
+        "line": 490,
         "text": "시작 시각"
       },
       {
-        "line": 582,
-        "text": " 마감"
-      },
-      {
-        "line": 588,
-        "text": "바꾸기"
-      },
-      {
-        "line": 590,
-        "text": "시작 시각 바꾸기"
-      },
-      {
-        "line": 595,
+        "line": 490,
         "text": "소요 시간"
       },
       {
-        "line": 605,
-        "text": "직접"
-      },
-      {
-        "line": 615,
-        "text": "반복 요일"
-      },
-      {
-        "line": 615,
-        "text": "요일을 눌러 켜고 꺼요"
-      },
-      {
-        "line": 618,
-        "text": "매일"
-      },
-      {
-        "line": 619,
-        "text": "평일"
-      },
-      {
-        "line": 620,
-        "text": "주말"
-      },
-      {
-        "line": 640,
-        "text": " · 마감까지 인증하지 않으면 잠겨요"
-      },
-      {
-        "line": 641,
-        "text": " · 마감까지 인증하지 않으면 억제 화면이 떠요"
-      },
-      {
-        "line": 648,
-        "text": "알림"
-      },
-      {
-        "line": 648,
-        "text": "잠금과 상관없이 언제든 바꿀 수 있어요"
-      },
-      {
-        "line": 649,
-        "text": "시작할 때 알림"
-      },
-      {
-        "line": 652,
-        "text": "마감 전 알림"
-      },
-      {
-        "line": 656,
-        "text": "끄기"
-      },
-      {
-        "line": 656,
-        "text": "${minutes}분 전"
-      },
-      {
-        "line": 664,
-        "text": "알림 권한이 없어서 알림이 오지 않아요"
-      },
-      {
-        "line": 667,
-        "text": "허용"
-      },
-      {
-        "line": 696,
-        "text": "장소 설정"
-      },
-      {
-        "line": 699,
-        "text": "지정됨 · 반경 ${radiusMeters.toInt()}m"
-      },
-      {
-        "line": 700,
-        "text": "필수 · 위치 인증은 여기서 체크해야 통과해요"
-      },
-      {
-        "line": 701,
-        "text": "선택 · 지정한 곳 근처에서만 통과해요"
-      },
-      {
-        "line": 710,
-        "text": "TIP. 지금 있는 곳이 아니어도 지도에서 고를 수 있어요"
-      },
-      {
-        "line": 715,
-        "text": "지도에서 고르기"
-      },
-      {
-        "line": 722,
-        "text": "지금 있는 곳으로 정하기"
-      },
-      {
-        "line": 740,
-        "text": "반경"
-      },
-      {
-        "line": 758,
-        "text": "시작 시각"
-      },
-      {
-        "line": 758,
-        "text": "소요 시간"
-      },
-      {
-        "line": 760,
+        "line": 492,
         "text": "시간"
       },
       {
-        "line": 761,
+        "line": 493,
         "text": "분"
       },
       {
-        "line": 774,
+        "line": 506,
         "text": "과제를 삭제할까요?"
       },
       {
-        "line": 776,
+        "line": 508,
         "text": "삭제"
       },
       {
-        "line": 788,
+        "line": 521,
         "text": "'${toDelete.title}' 과제가 삭제돼요. 인증 기록은 보존 기간이 지나면 함께 지워져요."
       },
       {
-        "line": 796,
+        "line": 529,
         "text": "저장하지 않고 나갈까요?"
       },
       {
-        "line": 798,
+        "line": 531,
         "text": "나가기"
       },
       {
-        "line": 799,
+        "line": 532,
         "text": "계속 편집"
       },
       {
-        "line": 807,
+        "line": 540,
         "text": "바꾼 내용이 저장되지 않아요."
+      }
+    ],
+    "ui/TaskEditSections.kt": [
+      {
+        "line": 118,
+        "text": "기본 정보"
       },
       {
-        "line": 849,
+        "line": 120,
+        "text": "어떤 일을 할까요?"
+      },
+      {
+        "line": 124,
+        "text": "과제 이름"
+      },
+      {
+        "line": 125,
+        "text": "예: 아침 운동"
+      },
+      {
+        "line": 129,
+        "text": "사용"
+      },
+      {
+        "line": 129,
+        "text": "끄면 알림·억제 화면·잠금이 모두 멈춰요"
+      },
+      {
+        "line": 158,
+        "text": "인증 방식"
+      },
+      {
+        "line": 161,
+        "text": "버튼 한 번"
+      },
+      {
+        "line": 161,
+        "text": "카메라로 찍기"
+      },
+      {
+        "line": 162,
+        "text": "정한 곳에서"
+      },
+      {
+        "line": 162,
+        "text": "태그 찍기"
+      },
+      {
+        "line": 163,
+        "text": "캡처 올리기"
+      },
+      {
+        "line": 183,
+        "text": "버튼 한 번이나 알림의 \"완료\"로 체크해요. 약 먹기처럼 가벼운 일과에 맞아요."
+      },
+      {
+        "line": 185,
+        "text": "앱 카메라로 찍어서 인증해요. 장소와 사진에 보일 것도 정할 수 있어요."
+      },
+      {
+        "line": 187,
+        "text": "정해 둔 장소 근처에서 버튼을 눌러 체크해요. 출퇴근, 헬스장 가기에 맞아요. 아래에서 장소를 꼭 정해 주세요."
+      },
+      {
+        "line": 189,
+        "text": "등록한 NFC 태그를 폰에 대서 체크해요. 약통, 책상처럼 그 자리에 가야 하는 일에 맞아요."
+      },
+      {
+        "line": 191,
+        "text": "다른 앱의 완료 화면을 캡처해서 올려요. 출퇴근 기록처럼 다른 앱에서 하는 일에 맞아요. 인증 시간 안에 찍은 캡처에 아래 단어가 모두 보이고, 그 단어와 같은 줄에 찍힌 시각(예: 출근 08:22)이 인증 시간 안이어야 통과해요."
+      },
+      {
+        "line": 202,
+        "text": "찍을 태그"
+      },
+      {
+        "line": 202,
+        "text": "여러 개 고를 수 있어요 · 이 중 하나를 찍으면 체크돼요"
+      },
+      {
+        "line": 205,
+        "text": "등록한 태그가 없어요. 먼저 태그를 등록해 주세요"
+      },
+      {
+        "line": 208,
+        "text": "등록"
+      },
+      {
+        "line": 225,
+        "text": "새 태그"
+      },
+      {
+        "line": 231,
+        "text": "캡처에 보일 단어"
+      },
+      {
+        "line": 231,
+        "text": "필수 · 기록 시각 옆에 붙는 이름으로 (예: 출근). '출근하기' 같은 버튼 글자는 피해 주세요"
+      },
+      {
+        "line": 251,
+        "text": "단어 추가"
+      },
+      {
+        "line": 252,
+        "text": "예: 출근"
+      },
+      {
+        "line": 259,
+        "text": "단어 추가"
+      },
+      {
+        "line": 282,
+        "text": "사진 조건"
+      },
+      {
+        "line": 282,
+        "text": "선택 · 아래 라벨 중 하나가 사진에 보이면 통과해요"
+      },
+      {
+        "line": 284,
+        "text": "추가한 조건이 없어요 · 무엇이 찍혀도 통과해요"
+      },
+      {
+        "line": 284,
+        "text": "추가한 조건 ${labels.size}개 · 누르면 빠져요"
+      },
+      {
+        "line": 310,
+        "text": "라벨 추가"
+      },
+      {
+        "line": 311,
+        "text": "영문, 예: Dog"
+      },
+      {
+        "line": 318,
+        "text": "라벨 추가"
+      },
+      {
+        "line": 329,
+        "text": "최근 사진에서 인식된 라벨 · 눌러서 추가"
+      },
+      {
+        "line": 369,
+        "text": "일정 설정"
+      },
+      {
+        "line": 380,
+        "text": "시작 시각"
+      },
+      {
+        "line": 387,
+        "text": " 마감"
+      },
+      {
+        "line": 393,
+        "text": "바꾸기"
+      },
+      {
+        "line": 395,
+        "text": "시작 시각 바꾸기"
+      },
+      {
+        "line": 400,
+        "text": "소요 시간"
+      },
+      {
+        "line": 410,
+        "text": "직접"
+      },
+      {
+        "line": 420,
+        "text": "반복 요일"
+      },
+      {
+        "line": 420,
+        "text": "요일을 눌러 켜고 꺼요"
+      },
+      {
+        "line": 423,
+        "text": "매일"
+      },
+      {
+        "line": 424,
+        "text": "평일"
+      },
+      {
+        "line": 425,
+        "text": "주말"
+      },
+      {
+        "line": 445,
+        "text": " · 마감까지 인증하지 않으면 잠겨요"
+      },
+      {
+        "line": 446,
+        "text": " · 마감까지 인증하지 않으면 억제 화면이 떠요"
+      },
+      {
+        "line": 453,
+        "text": "알림"
+      },
+      {
+        "line": 453,
+        "text": "잠금과 상관없이 언제든 바꿀 수 있어요"
+      },
+      {
+        "line": 454,
+        "text": "시작할 때 알림"
+      },
+      {
+        "line": 457,
+        "text": "마감 전 알림"
+      },
+      {
+        "line": 461,
+        "text": "끄기"
+      },
+      {
+        "line": 461,
+        "text": "${minutes}분 전"
+      },
+      {
+        "line": 469,
+        "text": "알림 권한이 없어서 알림이 오지 않아요"
+      },
+      {
+        "line": 472,
+        "text": "허용"
+      },
+      {
+        "line": 494,
+        "text": "장소 설정"
+      },
+      {
+        "line": 497,
+        "text": "지정됨 · 반경 ${radiusMeters.toInt()}m"
+      },
+      {
+        "line": 498,
+        "text": "필수 · 위치 인증은 여기서 체크해야 통과해요"
+      },
+      {
+        "line": 499,
+        "text": "선택 · 지정한 곳 근처에서만 통과해요"
+      },
+      {
+        "line": 508,
+        "text": "TIP. 지금 있는 곳이 아니어도 지도에서 고를 수 있어요"
+      },
+      {
+        "line": 513,
+        "text": "지도에서 고르기"
+      },
+      {
+        "line": 521,
+        "text": "지금 있는 곳으로 정하기"
+      },
+      {
+        "line": 537,
+        "text": "반경"
+      },
+      {
+        "line": 593,
         "text": "정한 장소"
       },
       {
-        "line": 851,
+        "line": 595,
         "text": "반경 ${radiusMeters.toInt()}m"
       },
       {
-        "line": 861,
+        "line": 605,
         "text": "위도 · 경도"
       },
       {
-        "line": 875,
+        "line": 619,
         "text": "지도에서 바꾸기"
       },
       {
-        "line": 884,
+        "line": 629,
         "text": "초기화"
       },
       {
-        "line": 914,
+        "line": 660,
         "text": "놓쳤을 때"
       },
       {
-        "line": 929,
+        "line": 675,
         "text": "놓쳐도 막지 않고 알림과 기록으로만 챙겨요."
       },
       {
-        "line": 931,
+        "line": 677,
         "text": "폰은 그대로 쓸 수 있어요. 대신 인증할 때까지 ${DANMAKU_INTERVAL_MS / 60_000}분마다 아래 문구와 사진이 화면을 지나가요."
       },
       {
-        "line": 934,
+        "line": 680,
         "text": "인증할 때까지 허용한 앱만 쓸 수 있어요. 잠금 화면에 아래 문구가 떠요."
       },
       {
-        "line": 935,
+        "line": 681,
         "text": " 탭 체크는 버튼 한 번이면 풀려서 앱 잠금은 고를 수 없어요."
       },
       {
-        "line": 941,
+        "line": 687,
         "text": "TIP. 긴급전화, ${SafetyPolicy.EMERGENCY_DELAY_MS / 60_000}분 비상 해제, ${SafetyPolicy.MAX_LOCK_DURATION_MS / 3_600_000}시간 자동 해제는 언제든 쓸 수 있어요"
       },
       {
-        "line": 947,
+        "line": 693,
         "text": "흘러갈 문구"
       },
       {
-        "line": 948,
+        "line": 694,
         "text": "첫 문구가 가장 크게 지나가요 · 비워 두면 \"$DEFAULT_NAG_MESSAGE\""
       },
       {
-        "line": 954,
+        "line": 700,
         "text": "문구 추가 (${nagMessages.size}/${NagContent.MAX_MESSAGES})"
       },
       {
-        "line": 961,
+        "line": 707,
         "text": "문구 추가"
       },
       {
-        "line": 978,
+        "line": 724,
         "text": "흘러갈 사진"
       },
       {
-        "line": 978,
+        "line": 724,
         "text": "선택 · 최대 ${NagContent.MAX_IMAGES}장"
       },
       {
-        "line": 989,
+        "line": 735,
         "text": "불러오는 중…"
       },
       {
-        "line": 989,
+        "line": 735,
         "text": "사진 고르기 (${nagImages.size}/${NagContent.MAX_IMAGES})"
       },
       {
-        "line": 1032,
+        "line": 779,
         "text": "'$text' 빼기"
       },
       {
-        "line": 1048,
+        "line": 795,
         "text": "고른 사진"
       },
       {
-        "line": 1058,
+        "line": 805,
         "text": "사진 빼기"
       },
       {
-        "line": 1098,
+        "line": 829,
+        "text": "아이콘"
+      },
+      {
+        "line": 829,
+        "text": "연속 달성 업적을 받으면 이 아이콘에 별과 오라가 붙어요"
+      },
+      {
+        "line": 838,
+        "text": "아이콘 없음"
+      },
+      {
+        "line": 935,
         "text": "선택됨"
       },
       {
-        "line": 1111,
+        "line": 948,
         "text": "현재 ${TaskSchedule.formatMinute(now.hour * 60 + now.minute)}"
+      },
+      {
+        "line": 968,
+        "text": "출근"
+      },
+      {
+        "line": 968,
+        "text": "퇴근"
+      },
+      {
+        "line": 968,
+        "text": "완료"
+      },
+      {
+        "line": 1001,
+        "text": "시작 시각 바꾸기"
+      },
+      {
+        "line": 1005,
+        "text": "시작 시각"
+      },
+      {
+        "line": 1015,
+        "text": " 마감"
+      },
+      {
+        "line": 1023,
+        "text": "시작 시각 바꾸기"
+      },
+      {
+        "line": 1024,
+        "text": "시작 시각 바꾸기"
+      },
+      {
+        "line": 1055,
+        "text": "정한 장소"
+      },
+      {
+        "line": 1085,
+        "text": "지도에서 바꾸기"
+      },
+      {
+        "line": 1095,
+        "text": "초기화"
       }
     ],
     "ui/TaskListScreen.kt": [
       {
-        "line": 102,
+        "line": 140,
         "text": "M월 d일 EEEE"
       },
       {
-        "line": 147,
+        "line": 210,
         "text": "위치 권한이 없어 장소를 확인할 수 없어요"
       },
       {
-        "line": 180,
+        "line": 243,
         "text": "오늘의 과제"
-      },
-      {
-        "line": 184,
-        "text": "기록"
-      },
-      {
-        "line": 185,
-        "text": "설정"
-      },
-      {
-        "line": 190,
-        "text": "과제 추가"
-      },
-      {
-        "line": 207,
-        "text": "잠금 서비스 꺼짐"
-      },
-      {
-        "line": 208,
-        "text": "마감을 놓쳐도 앱이 잠기지 않아요"
-      },
-      {
-        "line": 211,
-        "text": "켜기"
-      },
-      {
-        "line": 244,
-        "text": "아직 과제가 없어요"
-      },
-      {
-        "line": 245,
-        "text": "시작 시각과 인증 방법을 정해 첫 과제를 만들어 보세요"
       },
       {
         "line": 247,
+        "text": "기록"
+      },
+      {
+        "line": 248,
+        "text": "설정"
+      },
+      {
+        "line": 253,
+        "text": "과제 추가"
+      },
+      {
+        "line": 270,
+        "text": "잠금 서비스 꺼짐"
+      },
+      {
+        "line": 271,
+        "text": "마감을 놓쳐도 앱이 잠기지 않아요"
+      },
+      {
+        "line": 274,
+        "text": "켜기"
+      },
+      {
+        "line": 283,
+        "text": "휴가 중 · ${until}까지"
+      },
+      {
+        "line": 283,
+        "text": "${hhmm(v.period.startsAt(now))}부터 휴가"
+      },
+      {
+        "line": 284,
+        "text": "알림도 잠금도 쉬어요. 연속 기록은 그대로예요"
+      },
+      {
+        "line": 285,
+        "text": "${until}까지 쉬어요. 15분 뒤부터 알림·잠금이 멈춰요"
+      },
+      {
+        "line": 288,
+        "text": "끝내기"
+      },
+      {
+        "line": 288,
+        "text": "취소"
+      },
+      {
+        "line": 323,
+        "text": "아직 과제가 없어요"
+      },
+      {
+        "line": 324,
+        "text": "시작 시각과 인증 방법을 정해 첫 과제를 만들어 보세요"
+      },
+      {
+        "line": 326,
         "text": "첫 과제 만들기"
       },
       {
-        "line": 255,
+        "line": 334,
         "text": "다른 과제"
       },
       {
-        "line": 255,
+        "line": 334,
         "text": "오늘의 과제"
       },
       {
-        "line": 278,
+        "line": 359,
         "text": "지금 바로 시작할까요?"
       },
       {
-        "line": 280,
+        "line": 361,
         "text": "시작"
       },
       {
-        "line": 287,
+        "line": 368,
         "text": "'${task.title}'을(를) 지금 시작하면 ${TaskSchedule.formatMinute(deadline.hour * 60 + deadline.minute)}까지 "
       },
       {
-        "line": 289,
+        "line": 370,
         "text": "인증해야 해요. 못 하면 잠겨요. "
       },
       {
-        "line": 290,
+        "line": 371,
         "text": "인증해야 해요. 못 하면 억제 화면이 떠요. "
       },
       {
-        "line": 291,
+        "line": 372,
         "text": "체크하면 돼요. "
       },
       {
-        "line": 293,
+        "line": 374,
         "text": "오늘 정해진 시작 시각은 이번 한 번만 바뀌어요."
       },
       {
-        "line": 301,
+        "line": 402,
         "text": "'$title' 체크하지 못했어요"
       },
       {
-        "line": 303,
+        "line": 404,
         "text": "확인"
       },
       {
-        "line": 339,
+        "line": 441,
         "text": "진행 중"
-      },
-      {
-        "line": 339,
-        "text": "다음 과제"
-      },
-      {
-        "line": 344,
-        "text": "${streak}일 연속"
-      },
-      {
-        "line": 369,
-        "text": "마감까지"
-      },
-      {
-        "line": 371,
-        "text": "시작까지"
-      },
-      {
-        "line": 373,
-        "text": "다음 시작"
-      },
-      {
-        "line": 373,
-        "text": " 시작"
-      },
-      {
-        "line": 374,
-        "text": "상태"
-      },
-      {
-        "line": 386,
-        "text": "실행 가능"
-      },
-      {
-        "line": 388,
-        "text": "~ $end 마감"
-      },
-      {
-        "line": 402,
-        "text": "지금 바로 시작"
-      },
-      {
-        "line": 428,
-        "text": "억제 중"
-      },
-      {
-        "line": 428,
-        "text": "잠금 중"
-      },
-      {
-        "line": 440,
-        "text": "인증할 때까지 ${DANMAKU_INTERVAL_MS / 60_000}분마다 문구가 지나가요"
       },
       {
         "line": 441,
-        "text": "인증할 때까지 다른 앱이 잠겨 있어요"
+        "text": "다음 과제"
       },
       {
-        "line": 448,
-        "text": "자동 해제까지"
+        "line": 468,
+        "text": "마감까지"
       },
       {
-        "line": 453,
-        "text": "늦게라도 인증하면 바로 풀려요"
+        "line": 476,
+        "text": "시작까지"
       },
       {
-        "line": 459,
-        "text": "지금 인증하기"
-      },
-      {
-        "line": 464,
-        "text": "비상 해제 · 긴급전화"
-      },
-      {
-        "line": 477,
-        "text": "오늘은 쉬는 날이에요"
-      },
-      {
-        "line": 479,
-        "text": "오늘 과제를 모두 끝냈어요"
+        "line": 476,
+        "text": "다음 시작"
       },
       {
         "line": 480,
-        "text": "오늘 남은 과제가 없어요"
+        "text": " 시작"
       },
       {
-        "line": 490,
+        "line": 487,
+        "text": "시간"
+      },
+      {
+        "line": 497,
+        "text": "지금 바로 시작"
+      },
+      {
+        "line": 512,
         "text": "오늘"
       },
       {
-        "line": 538,
-        "text": "${streak}일 연속"
+        "line": 513,
+        "text": "내일"
       },
       {
-        "line": 566,
-        "text": "마감까지 ${formatMinutesLeft(Duration.between(now, status.deadline).toMillis())}"
+        "line": 514,
+        "text": "${day.monthValue}월 ${day.dayOfMonth}일"
       },
       {
-        "line": 570,
-        "text": "오늘은 쉬는 날 · "
+        "line": 551,
+        "text": "$from 시작"
       },
       {
-        "line": 570,
-        "text": "반복 요일이 없어요"
+        "line": 556,
+        "text": "$to 마감"
       },
       {
-        "line": 576,
-        "text": "지금 인증하면 억제 화면이 멈춰요"
+        "line": 598,
+        "text": "$from 시작"
       },
       {
-        "line": 576,
-        "text": "지금 인증하면 잠금이 풀려요"
+        "line": 600,
+        "text": "$to 마감"
       },
       {
-        "line": 580,
-        "text": "마감이 지났어요 · 했다면 늦게라도 체크해 두세요"
-      },
-      {
-        "line": 581,
-        "text": "마감을 놓쳤어요"
-      },
-      {
-        "line": 585,
-        "text": "꺼 둔 과제예요 · 눌러서 켤 수 있어요"
-      },
-      {
-        "line": 606,
-        "text": "$title 바로 시작"
-      },
-      {
-        "line": 612,
-        "text": "$title 지금 인증하기"
-      },
-      {
-        "line": 616,
-        "text": "$title 늦게라도 체크"
-      },
-      {
-        "line": 628,
-        "text": "완료"
-      },
-      {
-        "line": 663,
-        "text": "시작 전"
-      },
-      {
-        "line": 664,
-        "text": "쉬는 날"
+        "line": 641,
+        "text": "오늘"
       },
       {
         "line": 665,
-        "text": "진행 중"
-      },
-      {
-        "line": 666,
         "text": "완료"
       },
       {
-        "line": 667,
-        "text": "놓침"
+        "line": 686,
+        "text": "오늘 과제 ${total}개 중 ${done}개 완료"
       },
       {
-        "line": 668,
+        "line": 689,
+        "text": "오늘"
+      },
+      {
+        "line": 716,
+        "text": "완료"
+      },
+      {
+        "line": 782,
+        "text": "억제 중"
+      },
+      {
+        "line": 782,
+        "text": "잠금 중"
+      },
+      {
+        "line": 794,
+        "text": "인증할 때까지 ${DANMAKU_INTERVAL_MS / 60_000}분마다 문구가 지나가요"
+      },
+      {
+        "line": 795,
+        "text": "인증할 때까지 다른 앱이 잠겨 있어요"
+      },
+      {
+        "line": 802,
+        "text": "자동 해제까지"
+      },
+      {
+        "line": 807,
+        "text": "늦게라도 인증하면 바로 풀려요"
+      },
+      {
+        "line": 813,
+        "text": "지금 인증하기"
+      },
+      {
+        "line": 818,
+        "text": "비상 해제 · 긴급전화"
+      },
+      {
+        "line": 830,
+        "text": "휴가 중이에요. 푹 쉬세요"
+      },
+      {
+        "line": 832,
+        "text": "오늘은 쉬는 날이에요"
+      },
+      {
+        "line": 834,
+        "text": "오늘 과제를 모두 끝냈어요"
+      },
+      {
+        "line": 835,
+        "text": "오늘 남은 과제가 없어요"
+      },
+      {
+        "line": 843,
+        "text": "오늘"
+      },
+      {
+        "line": 918,
+        "text": "마감까지 ${formatMinutesLeft(Duration.between(now, status.deadline).toMillis())}"
+      },
+      {
+        "line": 922,
+        "text": "오늘은 쉬는 날 · "
+      },
+      {
+        "line": 922,
+        "text": "반복 요일이 없어요"
+      },
+      {
+        "line": 928,
+        "text": "지금 인증하면 억제 화면이 멈춰요"
+      },
+      {
+        "line": 928,
+        "text": "지금 인증하면 잠금이 풀려요"
+      },
+      {
+        "line": 932,
+        "text": "마감이 지났어요 · 했다면 늦게라도 체크해 두세요"
+      },
+      {
+        "line": 933,
+        "text": "마감을 놓쳤어요"
+      },
+      {
+        "line": 937,
+        "text": "꺼 둔 과제예요 · 눌러서 켤 수 있어요"
+      },
+      {
+        "line": 938,
+        "text": "휴가라 오늘은 쉬어요 · 연속 기록은 그대로예요"
+      },
+      {
+        "line": 959,
+        "text": "$title 바로 시작"
+      },
+      {
+        "line": 965,
+        "text": "$title 지금 인증하기"
+      },
+      {
+        "line": 969,
+        "text": "$title 늦게라도 체크"
+      },
+      {
+        "line": 977,
+        "text": "완료"
+      },
+      {
+        "line": 987,
+        "text": "완료"
+      },
+      {
+        "line": 1022,
+        "text": "시작 전"
+      },
+      {
+        "line": 1023,
+        "text": "쉬는 날"
+      },
+      {
+        "line": 1024,
+        "text": "진행 중"
+      },
+      {
+        "line": 1025,
+        "text": "완료"
+      },
+      {
+        "line": 1026,
+        "text": "시간 초과"
+      },
+      {
+        "line": 1027,
         "text": "꺼짐"
       },
       {
-        "line": 691,
-        "text": "${task.geoRadiusMeters!!.toInt()}m 이내"
+        "line": 1028,
+        "text": "휴가"
       },
       {
-        "line": 694,
+        "line": 1074,
+        "text": "상태: $text"
+      },
+      {
+        "line": 1099,
+        "text": "${radius.toInt()}m 이내"
+      },
+      {
+        "line": 1102,
         "text": "${labels.first()} 외 ${labels.size - 1}개"
+      }
+    ],
+    "ui/theme/Skin.kt": [
+      {
+        "line": 14,
+        "text": "뉴트로"
+      },
+      {
+        "line": 14,
+        "text": "2001년 게임기 메뉴 · 블루 라벤더"
+      },
+      {
+        "line": 15,
+        "text": "카세트 퓨처리즘"
+      },
+      {
+        "line": 15,
+        "text": "70~80년대 단말기 · 회갈색 철판과 CRT 화면"
+      }
+    ],
+    "ui/theme/TaskIcons.kt": [
+      {
+        "line": 10,
+        "text": "책"
+      },
+      {
+        "line": 29,
+        "text": "필기"
+      },
+      {
+        "line": 48,
+        "text": "작업"
+      },
+      {
+        "line": 67,
+        "text": "운동"
+      },
+      {
+        "line": 86,
+        "text": "걷기"
+      },
+      {
+        "line": 105,
+        "text": "자전거"
+      },
+      {
+        "line": 124,
+        "text": "등산"
+      },
+      {
+        "line": 143,
+        "text": "명상"
+      },
+      {
+        "line": 162,
+        "text": "물"
+      },
+      {
+        "line": 181,
+        "text": "약"
+      },
+      {
+        "line": 200,
+        "text": "식단"
+      },
+      {
+        "line": 219,
+        "text": "요리"
+      },
+      {
+        "line": 238,
+        "text": "커피"
+      },
+      {
+        "line": 257,
+        "text": "양치"
+      },
+      {
+        "line": 276,
+        "text": "샤워"
+      },
+      {
+        "line": 295,
+        "text": "수면"
+      },
+      {
+        "line": 314,
+        "text": "기상"
+      },
+      {
+        "line": 333,
+        "text": "청소"
+      },
+      {
+        "line": 352,
+        "text": "식물"
+      },
+      {
+        "line": 371,
+        "text": "악기"
+      },
+      {
+        "line": 390,
+        "text": "음악"
+      },
+      {
+        "line": 409,
+        "text": "절약"
+      },
+      {
+        "line": 428,
+        "text": "일정"
+      },
+      {
+        "line": 447,
+        "text": "건강"
+      },
+      {
+        "line": 466,
+        "text": "아침"
+      },
+      {
+        "line": 485,
+        "text": "출근"
+      },
+      {
+        "line": 504,
+        "text": "외국어"
+      }
+    ],
+    "ui/TitleScreen.kt": [
+      {
+        "line": 161,
+        "text": "집중 안 하면 잠근다"
+      },
+      {
+        "line": 193,
+        "text": "첫 과제를 만들어 볼까요"
+      },
+      {
+        "line": 194,
+        "text": "오늘 남은 과제 없음"
+      },
+      {
+        "line": 196,
+        "text": "오늘 남은 과제 "
+      },
+      {
+        "line": 198,
+        "text": "개"
       }
     ],
     "ui/VerifyUi.kt": [
@@ -1787,43 +2505,51 @@
         "text": "NFC 인증"
       },
       {
-        "line": 50,
-        "text": "완료 체크"
-      },
-      {
-        "line": 51,
-        "text": "촬영해서 인증"
+        "line": 37,
+        "text": "스크린샷 인증"
       },
       {
         "line": 52,
-        "text": "여기서 체크"
+        "text": "완료 체크"
       },
       {
         "line": 53,
+        "text": "촬영해서 인증"
+      },
+      {
+        "line": 54,
+        "text": "여기서 체크"
+      },
+      {
+        "line": 55,
         "text": "태그 찍어 체크"
       },
       {
-        "line": 62,
+        "line": 56,
+        "text": "캡처 올려 체크"
+      },
+      {
+        "line": 65,
         "text": "알림만"
       },
       {
-        "line": 63,
+        "line": 66,
         "text": "억제 화면"
       },
       {
-        "line": 64,
+        "line": 67,
         "text": "앱 잠금"
       },
       {
-        "line": 78,
+        "line": 81,
         "text": "놓치면 억제 화면"
       },
       {
-        "line": 79,
+        "line": 82,
         "text": "놓치면 잠금"
       },
       {
-        "line": 83,
+        "line": 86,
         "text": "지금 안 하면 내일도 안 한다"
       }
     ],
@@ -1849,16 +2575,16 @@
         "text": "지정한 장소에서 ${distance.toInt()}m 떨어져 있어요"
       },
       {
-        "line": 47,
+        "line": 75,
         "text": "이 과제에 고른 태그를 찾을 수 없어요. 과제 편집에서 태그를 다시 골라 주세요"
       },
       {
-        "line": 48,
+        "line": 76,
         "text": "태그를 찍지 않았어요"
       },
       {
-        "line": 49,
-        "text": "'${expected.name}' 태그가 아니에요. 이 과제에 고른 태그를 찍어 주세요"
+        "line": 78,
+        "text": "${expected.joinToString(\", \") { \"'${it.name}'\" }} 태그가 아니에요. 이 과제에 고른 태그를 찍어 주세요"
       }
     ],
     "verify/PhotoVerifier.kt": [
@@ -1883,10 +2609,62 @@
         "text": "사진에서 인식된 라벨이 없어요"
       }
     ],
+    "verify/ScreenshotReader.kt": [
+      {
+        "line": 44,
+        "text": "캡처를 열 수 없어요"
+      }
+    ],
+    "verify/ScreenshotRules.kt": [
+      {
+        "line": 27,
+        "text": "(오전|오후|AM|PM|am|pm)?\\s*(?<![0-9:])([01]?[0-9]|2[0-3])\\s*[:：]\\s*([0-5][0-9])(?![0-9]|:[0-9A-Fa-f])\\s*(AM|PM|am|pm)?"
+      },
+      {
+        "line": 35,
+        "text": "오후"
+      },
+      {
+        "line": 36,
+        "text": "오전"
+      }
+    ],
     "verify/VerificationFlow.kt": [
       {
-        "line": 83,
+        "line": 91,
         "text": "장소가 지정되지 않았어요. 과제 편집에서 장소를 정해 주세요"
+      },
+      {
+        "line": 138,
+        "text": "캡처를 읽지 못했어요. 다른 이미지를 골라 주세요"
+      },
+      {
+        "line": 146,
+        "text": "캡처한 시각을 알 수 없어요. 폰에서 직접 찍은 스크린샷을 골라 주세요"
+      },
+      {
+        "line": 148,
+        "text": "캡처한 시각이 지금보다 뒤예요. 폰 시계를 확인해 주세요"
+      },
+      {
+        "line": 150,
+        "text": "${ScreenshotRules.hhmm(taken)}에 찍은 캡처예요. 인증 시간 안에 찍은 캡처만 쓸 수 있어요 · "
+      },
+      {
+        "line": 156,
+        "text": "캡처에서 '$it' 글자를 찾지 못했어요"
+      },
+      {
+        "line": 165,
+        "text": "$names 글자 옆에서 시각을 찾지 못했어요. 기록된 시각이 같은 줄에 보이는 화면을 캡처해 주세요"
+      },
+      {
+        "line": 167,
+        "text": "$names 옆 시각(${rowTimes.joinToString(\", \")})이 인증 시간 밖이에요"
+      },
+      {
+        "line": 170,
+        "text": "이미 인증에 쓴 캡처예요. 새로 캡처해 주세요"
       }
     ]
   }
